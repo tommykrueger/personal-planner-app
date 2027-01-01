@@ -7,8 +7,8 @@ const { message } = useNotice()
 <template>
   <div class="app-shell">
     <header class="app-header">
-      <RouterLink class="brand" :to="{ name: 'dashboard' }" aria-label="Personal Development Planner Startseite">
-        Personal Development Planner
+      <RouterLink class="brand" :to="{ name: 'dashboard' }" aria-label="Personal Task Planner Startseite">
+        Personal Task Planner
       </RouterLink>
       <nav class="app-nav" aria-label="Hauptnavigation">
         <RouterLink :to="{ name: 'dashboard' }">Dashboard</RouterLink>

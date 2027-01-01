@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
-import { BACKUP_APPLICATION, MAX_BACKUP_SIZE } from './backupFormat'
+import { BACKUP_APPLICATION, LEGACY_BACKUP_APPLICATION, MAX_BACKUP_SIZE } from './backupFormat'
 import { ExportService } from './exportService'
 import { ImportService } from './importService'
 import type { StorageAdapter } from './storage/StorageAdapter'
@@ -63,7 +63,7 @@ describe('Backup-Export und -Import', () => {
     const backup = exporter.createBackup(new Date(timestamp))
     const json = exporter.serialize(backup)
     expect(backup).toEqual({
-      metadata: { application: BACKUP_APPLICATION, formatVersion: 1, storageVersion: 1, exportedAt: timestamp },
+      metadata: { application: 'Personal Task Planner', formatVersion: 1, storageVersion: 1, exportedAt: timestamp },
       data,
     })
     expect(JSON.parse(json)).toEqual(backup)
@@ -112,6 +112,13 @@ describe('Backup-Export und -Import', () => {
     expect(importer.summarize(backup)).toEqual({
       plans: 1, phases: 1, goals: 1, tracking: 1, dayNotes: 1, exportedAt: timestamp,
     })
+  })
+
+  it('accepts backups exported under the previous application name', () => {
+    const backup = exporter.createBackup(new Date(timestamp))
+    backup.metadata.application = LEGACY_BACKUP_APPLICATION
+
+    expect(importer.parse(JSON.stringify(backup)).metadata.application).toBe(LEGACY_BACKUP_APPLICATION)
   })
 
   it.each([

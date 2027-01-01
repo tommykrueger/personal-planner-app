@@ -1,4 +1,4 @@
-# Project Guideline – Personal Development Planner
+# Project Guideline – Personal Task Planner
 
 ## 1. Project Overview
 

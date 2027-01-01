@@ -2,6 +2,7 @@ import {
   BACKUP_APPLICATION,
   BACKUP_FORMAT_VERSION,
   BackupError,
+  LEGACY_BACKUP_APPLICATION,
   MAX_BACKUP_SIZE,
   type Backup,
   type BackupSummary,
@@ -49,7 +50,10 @@ export class ImportService {
       throw new BackupError('Die Backup-Metadaten fehlen oder sind ungültig.')
     }
     const metadata = value.metadata
-    if (metadata.application !== BACKUP_APPLICATION || !isTimestamp(metadata.exportedAt)) {
+    const application = metadata.application
+    const isSupportedApplication =
+      application === BACKUP_APPLICATION || application === LEGACY_BACKUP_APPLICATION
+    if (!isSupportedApplication || !isTimestamp(metadata.exportedAt)) {
       throw new BackupError('Die Backup-Metadaten sind ungültig.')
     }
     if (metadata.formatVersion !== BACKUP_FORMAT_VERSION || metadata.storageVersion !== CURRENT_STORAGE_VERSION) {
@@ -60,7 +64,7 @@ export class ImportService {
     }
     return {
       metadata: {
-        application: metadata.application,
+        application,
         formatVersion: BACKUP_FORMAT_VERSION,
         storageVersion: CURRENT_STORAGE_VERSION,
         exportedAt: metadata.exportedAt,

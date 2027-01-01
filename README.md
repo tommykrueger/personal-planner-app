@@ -1,4 +1,4 @@
-# Personal Development Planner
+# Personal Task Planner
 
 ## Development
 
